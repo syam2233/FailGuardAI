@@ -39,31 +39,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-import os
-import hmac
-from dotenv import load_dotenv
 from database.db import import_incidents
-
-load_dotenv()
-demo_password = os.getenv("DEMO_PASSWORD", "")
-
-if not demo_password:
-    st.error("DEMO_PASSWORD is not configured.")
-    st.stop()
-
-if not st.session_state.get("authenticated", False):
-    st.title("🛡️ FailGuard AI")
-    st.caption("Remember. Learn. Prevent.")
-    with st.form("demo_login"):
-        password = st.text_input("Enter access password", type="password")
-        submitted = st.form_submit_button("Login")
-    if submitted:
-        if hmac.compare_digest(password.encode(), demo_password.encode()):
-            st.session_state["authenticated"] = True
-            st.rerun()
-        else:
-            st.error("Incorrect password.")
-    st.stop()
 
 initialize_database()
 import_incidents()
