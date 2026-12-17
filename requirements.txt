@@ -1,0 +1,9 @@
+streamlit
+groq
+python-dotenv
+requests
+pandas
+plotly
+hindsight-client
+httpx
+websockets>=14.0

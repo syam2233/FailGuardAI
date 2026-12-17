@@ -1,0 +1,98 @@
+[
+    {
+        "incident_id": "INC-001",
+        "service": "Payment API",
+        "category": "Database",
+        "severity": "High",
+        "problem": "Database connection timeout",
+        "root_cause": "Connection pool exhaustion due to connection leak",
+        "failed_solution": "Restarting the application",
+        "successful_solution": "Fixing connection leak and releasing unused connections",
+        "resolution_time_minutes": 45,
+        "status": "Resolved"
+    },
+    {
+        "incident_id": "INC-002",
+        "service": "Authentication Service",
+        "category": "Authentication",
+        "severity": "High",
+        "problem": "Users unable to log in",
+        "root_cause": "Expired JWT signing certificate",
+        "failed_solution": "Clearing browser cache",
+        "successful_solution": "Renewing certificate and updating authentication configuration",
+        "resolution_time_minutes": 30,
+        "status": "Resolved"
+    },
+    {
+        "incident_id": "INC-003",
+        "service": "Order Service",
+        "category": "Performance",
+        "severity": "High",
+        "problem": "API response time increased significantly",
+        "root_cause": "Missing database index",
+        "failed_solution": "Increasing API timeout",
+        "successful_solution": "Creating appropriate database index and optimizing queries",
+        "resolution_time_minutes": 40,
+        "status": "Resolved"
+    },
+    {
+        "incident_id": "INC-004",
+        "service": "Notification Service",
+        "category": "Configuration",
+        "severity": "Medium",
+        "problem": "Email notifications not delivered",
+        "root_cause": "Incorrect SMTP configuration",
+        "failed_solution": "Restarting notification service",
+        "successful_solution": "Correcting SMTP configuration and validating credentials",
+        "resolution_time_minutes": 25,
+        "status": "Resolved"
+    },
+    {
+        "incident_id": "INC-005",
+        "service": "Inventory Service",
+        "category": "Memory",
+        "severity": "High",
+        "problem": "Application crashes due to high memory usage",
+        "root_cause": "Unbounded in-memory cache",
+        "failed_solution": "Increasing server memory",
+        "successful_solution": "Implementing cache size limits and expiration policies",
+        "resolution_time_minutes": 60,
+        "status": "Resolved"
+    },
+    {
+        "incident_id": "INC-006",
+        "service": "Deployment Pipeline",
+        "category": "Deployment",
+        "severity": "Critical",
+        "problem": "Application failure after deployment",
+        "root_cause": "Incompatible database schema migration",
+        "failed_solution": "Repeated application restarts",
+        "successful_solution": "Rolling back deployment and applying backward-compatible migration",
+        "resolution_time_minutes": 55,
+        "status": "Resolved"
+    },
+    {
+        "incident_id": "INC-007",
+        "service": "Search Service",
+        "category": "Infrastructure",
+        "severity": "Medium",
+        "problem": "Search results unavailable",
+        "root_cause": "Search index storage capacity exhausted",
+        "failed_solution": "Restarting search service",
+        "successful_solution": "Expanding storage and rebuilding affected indexes",
+        "resolution_time_minutes": 35,
+        "status": "Resolved"
+    },
+    {
+        "incident_id": "INC-008",
+        "service": "File Upload Service",
+        "category": "Storage",
+        "severity": "Medium",
+        "problem": "File uploads failing",
+        "root_cause": "Expired cloud storage credentials",
+        "failed_solution": "Increasing file upload size limit",
+        "successful_solution": "Rotating storage credentials and validating permissions",
+        "resolution_time_minutes": 20,
+        "status": "Resolved"
+    }
+]

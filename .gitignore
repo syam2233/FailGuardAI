@@ -1,0 +1,31 @@
+# Virtual environment
+.venv/
+venv/
+
+# Secret credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Local database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local memory synchronization
+data/memory_sync.json
+
+# IDE and notebook files
+.vscode/
+.ipynb_checkpoints/
+
+# Logs and temporary files
+*.log
+*.tmp
