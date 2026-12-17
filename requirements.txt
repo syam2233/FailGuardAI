@@ -7,3 +7,4 @@ plotly
 hindsight-client
 httpx
 websockets>=14.0
+google-genai
