@@ -614,32 +614,34 @@ elif page == "Deployment Risk":
 
 elif page == "Memory Comparison":
 
-    hero("Hindsight Memory Comparison", "Compare general reasoning with remembered experience")
+    hero(
+        "Hindsight Memory Comparison",
+        "Compare general reasoning with remembered experience"
+    )
 
     st.write(
         "Compare general AI recommendations "
         "with experience-based recommendations."
     )
 
-    incident = st.text_area(
-        "Incident details",
-        value="",
-        placeholder=(
-            "Enter any software or IT incident "
-            "to compare both AI responses."
-        ),
-        height=180,
-        key="comparison_input"
-    )
+    with st.form("memory_comparison_form"):
 
-    if st.button(
-        "Compare AI Responses",
-        type="primary"
-    ):
-
-        st.session_state.pop(
-            "comparison_result", None
+        incident = st.text_area(
+            "Incident details",
+            placeholder=(
+                "Enter any software or IT incident "
+                "to compare both AI responses."
+            ),
+            height=180,
+            key="comparison_input"
         )
+
+        submitted = st.form_submit_button(
+            "Compare AI Responses",
+            type="primary"
+        )
+
+    if submitted:
 
         current_incident = incident.strip()
 
@@ -648,6 +650,10 @@ elif page == "Memory Comparison":
             st.warning("Enter incident details.")
 
         else:
+
+            st.session_state.pop(
+                "comparison_result", None
+            )
 
             try:
 
@@ -665,11 +671,21 @@ elif page == "Memory Comparison":
                         "comparison_result"
                     ] = result
 
+                st.success(
+                    "Comparison completed successfully."
+                )
+
             except Exception as error:
 
                 st.error(
                     f"Comparison failed: "
                     f"{type(error).__name__}"
+                )
+
+                import logging
+
+                logging.exception(
+                    "Memory comparison failed"
                 )
 
     result = st.session_state.get(
@@ -678,52 +694,49 @@ elif page == "Memory Comparison":
 
     if result:
 
-        if result["incident"] == incident.strip():
+        st.divider()
 
-            st.divider()
+        st.subheader("Incident Submitted")
 
-            st.subheader("Incident Submitted")
+        st.code(
+            result["incident"],
+            language=None
+        )
 
-            st.code(
-                result["incident"],
-                language=None
+        left, right = st.columns(2)
+
+        with left:
+
+            st.subheader("Without Hindsight")
+
+            st.metric(
+                "Response Time",
+                f"{result['without_memory_time']} sec"
             )
 
-            left, right = st.columns(2)
-
-            with left:
-
-                st.subheader("Without Hindsight")
-
-                st.metric(
-                    "Response Time",
-                    f"{result['without_memory_time']} sec"
-                )
-
-                st.markdown(
-                    result["without_memory"]
-                )
-
-            with right:
-
-                st.subheader("With Hindsight")
-
-                st.metric(
-                    "Response Time",
-                    f"{result['with_memory_time']} sec"
-                )
-
-                st.markdown(
-                    result["with_memory"]
-                )
-
-        else:
-
-            st.caption(
-                "Incident details changed. "
-                "Generate a new comparison."
+            st.markdown(
+                result["without_memory"]
             )
 
+        with right:
+
+            st.subheader("With Hindsight")
+
+            st.metric(
+                "Response Time",
+                f"{result['with_memory_time']} sec"
+            )
+
+            st.markdown(
+                result["with_memory"]
+            )
+
+        st.divider()
+
+        st.caption(
+            "Historical evidence supports investigation "
+            "but does not confirm the current root cause."
+        )
 
 # ==========================================
 # ENGINEER FEEDBACK
